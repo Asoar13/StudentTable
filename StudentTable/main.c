@@ -1,10 +1,10 @@
-#include "serve_stu_table.h"
+#include "ui_stu.h"
 #include <stdio.h>
 
 int main()
 { 
-	Node* head = link_Creat();
-	stutable_GetStuInfo(&head);
+	Node* head = NULL;
+	ui_GetStuInfo(&head);
 	return 0;
 }
 

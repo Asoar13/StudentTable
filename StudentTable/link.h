@@ -10,13 +10,11 @@ typedef struct Node
 }Node;
 
 //链表函数
-//创建  
-Node* link_Creat();
 //增（后）
-void link_AddTail(Node** head, Node* target);
+void Link_AddTail(Node** head, Node* target);
 //增（前）
 //增（插） 
 //删 
-void linkDelete(Node* head, Node* target);
+void Link_Delete(Node* head, Node* target);
 
 #endif LINK_H

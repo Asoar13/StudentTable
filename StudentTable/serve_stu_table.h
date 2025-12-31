@@ -14,11 +14,11 @@ typedef struct Student
 
 /*===================================对象区======================================*/
 
-Student* stutable_CreatStudent();
-void stutable_WriteIntoStu(Node** head, int number, char name[NAME_LENGTH], int age);
+Student* Stu_WriteIntoStu(int number, char name[NAME_LENGTH], int age);
 
 /*===================================功能区======================================*/
 
-void stutable_GetStuInfo(Node** head);
+void Serve_StudentAndLink(Node **head, Student* stu_ptr);
 
 #endif SERVE_STU_TSBLE_H
+
