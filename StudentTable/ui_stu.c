@@ -1,6 +1,6 @@
 #include "ui_stu.h"
 
-void ui_GetStuInfo(Node** head)
+void Ui_GetStuInfo(Node** head)
 {
 	printf("请输入学生信息：\n");
 	//学号输入
@@ -19,4 +19,16 @@ void ui_GetStuInfo(Node** head)
 	while (scanf("%d", &age) != 1 || age >= 100 || age <= 0)
 		io_InputError("年龄");
 	Serve_StudentAndLink(head, Stu_WriteIntoStu(num, name, age));
+}
+
+void Ui_PrintStu(Student* stu)
+{
+	printf("%10s（%-2d岁）%d号\n", stu->name, stu->age, stu->number);
+}
+
+void Ui_PrintAllStu(Node* head)
+{
+	printf("==================================所有学生==============================\n");
+	Serve_TraverseWithStuAction(head, Ui_PrintStu);
+	printf("==================================完成展示==============================\n");
 }

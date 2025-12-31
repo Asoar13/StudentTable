@@ -4,7 +4,9 @@
 int main()
 { 
 	Node* head = NULL;
-	ui_GetStuInfo(&head);
+	Ui_GetStuInfo(&head);
+	Ui_GetStuInfo(&head);
+	Ui_PrintAllStu(head);
 	return 0;
 }
 

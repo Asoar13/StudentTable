@@ -16,7 +16,7 @@ Student* stutable_CreatStudent()
 Student* Stu_WriteIntoStu(int number, char name[NAME_LENGTH], int age)
 {
 	Student* stu_ptr = stutable_CreatStudent();
-	if (stu_ptr == NULL) return;
+	if (stu_ptr == NULL) return NULL;
 	stu_ptr->number = number;
 	stu_ptr->age = age;
 	strncpy(stu_ptr->name, name, NAME_LENGTH);
@@ -30,3 +30,25 @@ void Serve_StudentAndLink(Node** head, Student* stu_ptr)
 	Link_AddTail(head, &(stu_ptr->node));
 }
 
+Student* Serve_GetLastStuPtr(Node** head)
+{
+	//找到最后一个node
+	Node** curr = head;
+	while ((*curr)->next != NULL)
+		curr = &((*curr)->next);
+	Node* node = *curr;
+	//偏移到stu_ptr
+	Student* stu_ptr = (Student*)node;
+	return stu_ptr;
+}
+
+void Serve_TraverseWithStuAction(Node* head, StuAction Action)
+{
+	Node* cur = head;
+	while (cur != NULL)
+	{
+		Student* stu_ptr = (Student*)cur;
+		Action(stu_ptr);
+		cur = cur->next;
+	}
+}
