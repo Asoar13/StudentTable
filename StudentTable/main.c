@@ -5,8 +5,8 @@ int main()
 { 
 	Node* head = NULL;
 	Ui_GetStuInfo(&head);
-	Ui_GetStuInfo(&head);
 	Ui_PrintAllStu(head);
+	Ui_PrintStuByName(head);
 	return 0;
 }
 

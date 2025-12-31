@@ -47,8 +47,25 @@ void Serve_TraverseWithStuAction(Node* head, StuAction Action)
 	Node* cur = head;
 	while (cur != NULL)
 	{
-		Student* stu_ptr = (Student*)cur;
+		Student* stu_ptr = container_ptr(Student, node, cur);
 		Action(stu_ptr);
 		cur = cur->next;
 	}
+}
+
+int intServe_FindByNameWithStuAction(Node* head, StuAction Action, char name[NAME_LENGTH])
+{
+	Node* cur = head;
+	int count = 0;
+	while (cur != NULL)
+	{
+		Student* stu_ptr = container_ptr(Student, node, cur);
+		if (strcmp(stu_ptr->name, name) == 0)
+		{
+			Action(stu_ptr);
+			count++;
+		}
+		cur = cur->next;
+	}
+	return count;
 }
